@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>照溪 · 月照桃源人物设定</title>
+<style>
+:root{color-scheme:light;--ink:#18363b;--coral:#a94d3a;--dim:#536966;--line:#cbd0c7}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f3eb;color:var(--ink);font-family:"Noto Serif SC","Songti SC",SimSun,serif}
+main{margin:auto;max-width:1900px;padding:0 3.3vw 18px}
+header,nav,footer,.palette,.caption,header div{display:flex;align-items:center}
+header,footer,.caption{justify-content:space-between;gap:14px}
+header{min-height:88px;border-bottom:1px solid var(--line);margin-bottom:24px}
+header div{gap:18px}
+h1,h2,h3,button{font-weight:400;margin:0}
+h1{font:36px KaiTi,serif;letter-spacing:.16em}
+em{writing-mode:vertical-rl;font:13px KaiTi,serif;padding:4px 2px;background:#a75242;color:#fff1d3;line-height:1.1;border-radius:2px}
+header p{font-size:14px;margin:0;letter-spacing:.17em;color:var(--dim)}
+nav{gap:16px}
+button,a{font:inherit;cursor:pointer;color:inherit;text-decoration:none}
+button{padding:11px 10px;background:none;border:0;border-bottom:2px solid transparent;letter-spacing:.1em;white-space:nowrap}
+button small{font:italic 14px Georgia,serif;letter-spacing:.03em;color:#6a7d78;margin-right:9px}
+button[aria-selected=true],a:hover,button:hover{color:var(--coral);border-color:var(--coral)}
+article{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,24vw,374px);gap:3vw;align-items:center}
+figure{margin:0;min-width:0}
+.art{height:min(74vh,51vw);display:flex;align-items:center;justify-content:center;gap:10px}
+.art a{display:flex;position:relative;overflow:hidden;width:100%;height:100%;border-radius:3px}
+.art img{width:100%;height:100%;display:block;object-fit:contain}
+.art a span{position:absolute;top:14px;left:14px;padding:6px 11px;background:#15373be8;color:#f8ecd3;font-size:14px;letter-spacing:.07em;border-radius:2px}
+.art.pair{height:min(72vh,40vw)}
+.art.pair a{width:calc(50% - 5px)}
+.art.pair img{object-fit:contain}
+.caption,footer{color:var(--dim);font-size:14px}
+.caption{padding-top:14px;letter-spacing:.075em}
+.caption a{color:var(--coral)}
+aside{padding:8px 0 20px}
+h2{font:clamp(32px,2.8vw,48px) KaiTi,serif;letter-spacing:.1em;line-height:1.25}
+.lead{font-size:17px;line-height:1.82;letter-spacing:.03em;margin:14px 0 23px}
+.item{padding:13px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:76px 1fr;gap:10px;font-size:15px;line-height:1.73}
+h3{font-size:16px;color:var(--coral)}
+.item p{margin:0;color:#304b4f}
+.palette{gap:6px;margin-top:20px}
+.swatch{flex:1;text-align:center;white-space:nowrap;border-top:18px solid var(--c);font-size:13px;padding:8px 0;color:var(--dim)}
+footer{margin-top:21px;padding:17px 0 0;border-top:1px solid var(--line);line-height:1.6}
+footer{flex-wrap:wrap}footer a{white-space:nowrap;color:var(--coral)}
+@media(max-width:1030px){
+ header{flex-wrap:wrap;padding-top:17px;margin-bottom:14px}
+ nav{gap:8px;justify-content:space-between;width:100%;flex-wrap:wrap}
+ nav button{padding:10px 0;font-size:15px}
+ article{display:block}
+ .art{height:auto}.art.pair{height:56vw}.art img{height:auto;max-height:73vh}
+ .art.pair img{height:100%}
+ aside{margin-top:20px}
+ footer{margin-top:0}
+}
+@media(max-width:610px){
+ main{padding:0 4vw 15px}h1{font-size:30px}
+ header div{gap:9px}header p{font-size:12px}
+ nav button{letter-spacing:.02em;font-size:14px}button small{display:none}
+ .caption,.art a span,footer{font-size:12px;letter-spacing:0}
+ .art a span{padding:4px 7px;top:4px;left:4px}
+ .lead{font-size:16px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><em>月印</em><h1>照溪</h1><p>月照桃源 · 人物设定</p></div>
+ <nav role="tablist" aria-label="选择设定图"></nav>
+</header>
+<article>
+ <figure>
+  <div class="art"></div>
+  <figcaption class="caption"><span id="legend"></span><a id="full" target="_blank" rel="noopener">查看原图 ↗</a></figcaption>
+ </figure>
+ <aside aria-live="polite"><h2></h2><p class="lead"></p><div id="details"></div><div class="palette"></div></aside>
+</article>
+<footer><span>图 1–4 为原始设计与对照，图 5 为新版实机。</span><a href="流姿研究/照溪·衣装与身法.html">女侠身形与面部对照 ↗</a><a href="../../proof/照溪/照溪御剑.mp4">御剑实录 ↗</a><a href="../../release/桃源渡.html">打开游戏 · 按 6 近观，7 御剑 ↗</a><a href="角色设定.md">查看建模与动作说明 ↗</a></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s)
+const sheets=[
+ {tab:'造型三视',title:'桃溪剑修',lead:'照溪常年往返桃溪村与仙门。她把一朵桃花簪在发间，腰间的玉环取形于水车映出的月亮。',art:'01-角色三视图.png',legend:'正面、左侧、背面 · 造型参考',details:[
+ ['上衣','柔和的落肩连着宽松上袖，前臂收进深青护腕。袖口留出手掌，结剑诀时能看清指形。'],
+ ['后摆','月白在外，溪青在内。长短错开的衣片露出软靴，转身时能看出布料先后摆动。'],
+ ['佩剑','墨蓝剑鞘从左髋斜至右肩，玉色剑首与桃粉剑结露在发束旁。']]},
+ {tab:'背影对照',title:'回身见月',lead:'从玩家最常见的视角看，造型由马尾、背剑和分开的两层衣摆构成。缩小画面后，这三个形状仍要清晰。',art:'04-背影概念.png',old:'原始背影.png',legend:'左为游戏截图，右为背影概念稿',details:[
+ ['肩颈','减去堆叠的肩甲，露出颈线和自然肩斜。提手时先弯肘，肩膀只做小幅跟随。'],
+ ['束发','马尾分出几束深浅不同的发绺，腰部以上收尖。发梢朝剑柄另一侧摆开。'],
+ ['步态','前脚落地承重，另一膝微屈。靴底、髋部和肩膀的高低变化共同表现一步。']]},
+ {tab:'御剑身法',title:'借风而行',lead:'先让双脚站在剑上，再让腰、肩和衣摆跟上方向。四个姿态按从左到右、从上到下排列。',art:'02-御剑动作.png',legend:'起势、巡航、转弯、落地 · 关键姿态',details:[
+ ['起势','屈膝压低，左脚先踏剑，另一脚跟进。手指并起，肩膀保持放松。'],
+ ['巡航','一手结诀，另一手向后下方舒展。两脚前后分立，膝盖微松，目光落在前方。'],
+ ['转弯','视线先走，胸腰跟随。髋向弯内移，马尾和薄纱沿原方向向外甩。'],
+ ['落地','剑身放平，屈髋屈膝吸收下沉。身体站稳后，发梢和外层薄纱再回落。']]},
+ {tab:'云门飞渡',title:'剑指云门',lead:'飞行时只保留足下一柄剑。让剑尖朝向法阵，背影移至画面偏左，留出视线通往仙门。',art:'03-御剑概念.png',legend:'仙门前的侧后方构图 · 美术目标',details:[
+ ['轮廓','用浅云衬托深发，用深色山体衬托白袖。细窄的冷色轮廓光沿发丝和衣料延伸。'],
+ ['速度','身体稳定，长发和分片衣摆向身后拉开。只从剑尾留下一缕光，避免遮挡双脚。'],
+ ['镜头','贴近角色侧后方，让双脚和剑尖始终入画。转弯时镜头柔和跟随，保持远处天际线平稳。']]},
+ {tab:'实机造型',title:'桃林留影',lead:'用游戏里的同一个模型，从桃花坞的灯下看照溪。拖动游戏近观镜头可以检查各层衣摆、腰间的穗结和簪上的桃花。',old:'../../proof/照溪/正面.jpg',art:'../../proof/照溪/背影.jpg',before:'实机 · 正面',after:'实机 · 背影',legend:'游戏画布实拍 · 点图可放大',details:[
+ ['人物','眉眼、发绺和玉簪用独立网格塑形。马尾分六节，前襟、里衣和外纱各分左右两片。'],
+ ['动作','起剑时收步屈膝，左手并指，起飞后收起背剑。过弯时双脚随剑身侧倾，腰穗和衣摆在身后展开。'],
+ ['观看','按 6 拖动环视，滚轮靠近。按 7 看双鹤在云海伴飞。按 0 回到原来的任务。']]}
+]
+const colors=[['月白','#e9e1d7'],['溪青','#49828a'],['墨蓝','#1b3041'],['桃粉','#db8c7b'],['淡金','#c2a16f'],['青玉','#b3cebb']]
+function select(i){
+ const s=sheets[i],wrap=$('.art')
+ Array.from($('nav').children).forEach((b,j)=>b.setAttribute('aria-selected',String(i===j)))
+ $('h2').textContent=s.title;$('.lead').textContent=s.lead
+ $('#details').innerHTML=s.details.map(([n,t])=>'<section class="item"><h3>'+n+'</h3><p>'+t+'</p></section>').join('')
+ $('.palette').innerHTML=i===0?colors.map(([n,c])=>'<div class="swatch" style="--c:'+c+'" title="'+c+'">'+n+'</div>').join(''):''
+ $('#legend').textContent=s.legend;$('#full').href=s.art
+ wrap.className=s.old?'art pair':'art'
+ wrap.replaceChildren()
+ const append=(src,label)=>{
+   const a=document.createElement('a'),img=new Image()
+   img.src=src;img.alt=label||s.title
+   a.href=src;a.target='_blank';a.rel='noopener';a.append(img)
+   if(label){const b=document.createElement('span');b.textContent=label;a.append(b)}
+   wrap.append(a)
+ }
+ if(s.old)append(s.old,s.before||'原版模型')
+ append(s.art,s.old?s.after||'背影概念':'')
+}
+sheets.forEach((s,i)=>{
+ const b=document.createElement('button')
+ b.setAttribute('role','tab')
+ b.innerHTML='<small>0'+(i+1)+'</small>'+s.tab
+ b.onclick=()=>select(i)
+ $('nav').append(b)
+})
+addEventListener('keydown',e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey)return
+ const cur=Array.from($('nav').children).findIndex(b=>b.getAttribute('aria-selected')==='true')
+ if(/^[1-5]$/.test(e.key))select(Number(e.key)-1)
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight')select((cur+(e.key==='ArrowLeft'?sheets.length-1:1))%sheets.length)
+})
+select(location.hash==='#game'?4:0)
+</script>
+</body></html>

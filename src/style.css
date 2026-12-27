@@ -1,0 +1,107 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ecd3a5;--mist:#e2edea}
+body{margin:0;background:#071322;color:var(--mist);font:16px "KaiTi","Kaiti SC","STKaiti","Noto Serif CJK SC",serif;overflow:hidden;user-select:none}
+#game,#ui,#loader{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#game{cursor:grab} #game:active{cursor:grabbing}
+[hidden]{display:none!important}
+#ui{pointer-events:none;background:linear-gradient(#04112658,transparent 16%,transparent 80%,#020d1d77);transition:opacity .45s}
+button,select,input{font:inherit;color:inherit;cursor:pointer;pointer-events:auto}
+button{border:none;background:none;transition:color .2s,background .2s}
+button:hover{color:var(--gold)}
+.place,nav,#keys,.heading,.actions,.actions button,.place section{display:flex;align-items:center}
+.place{position:absolute;left:3.05vw;top:4.6vh;filter:drop-shadow(0 2px 4px #010813);gap:15px}
+.place img{width:clamp(54px,4.9vw,84px)}
+.place section{align-items:flex-start;flex-direction:column;gap:6px}
+.heading{gap:6px}
+h1,h2,p{margin:0;font-weight:400}
+h1{font-size:clamp(26px,2.25vw,44px);letter-spacing:.18em;color:#fff4de}
+.seal{background:#9d382e;color:#ffe4be;border:1px solid #e49171ad;font-size:13px;padding:1px;border-radius:3px;transform:rotate(6deg);line-height:1.25}
+#quest{font-size:clamp(14px,1.06vw,19px);color:#f5e3c3;letter-spacing:.1em}
+nav{position:absolute;right:3.1vw;top:5vh;gap:14px}
+nav button{height:40px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:1px solid #ebe0bf66;background:#0b162c70;color:#f7ebd0;backdrop-filter:blur(6px)}
+nav button:hover{border-color:var(--gold);background:#54442a92}
+svg{fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;width:21px}
+#sound:not(.on) .voice,#sound.on .mute{display:none}
+#keys,#hint,#interact,#back{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;transition:opacity .6s;text-shadow:0 1px 3px #020813}
+#keys{bottom:4.5vh;gap:clamp(14px,2vw,40px);letter-spacing:.08em;color:#f3ecda;font-size:clamp(14px,1.1vw,18px)}
+#keys span{display:flex;gap:9px;align-items:center}
+#keys svg{width:18px}
+kbd{font:13px Georgia,serif;letter-spacing:1px;border:1px solid #fff9dc88;box-shadow:inset 0 -2px #f8dda52e;border-radius:5px;padding:4px 6px;background:#0b18288c;min-width:24px;text-align:center}
+#hint,#interact,#back{bottom:13vh;letter-spacing:.14em;font-size:18px;padding:11px 45px;background:linear-gradient(90deg,transparent,#061525c9 24%,#061525c9 76%,transparent)}
+#hint:empty{opacity:0}
+#back{bottom:4vh;opacity:0;transition:opacity .24s}
+#back:hover,#back:focus,body.reveal #back{opacity:1}
+#loader,dialog{display:flex;flex-direction:column;align-items:center;justify-content:center}
+#loader{background:radial-gradient(ellipse at 50% 75%,#17375a,#071322 68%);transition:opacity .65s;z-index:4}
+#loader.done{opacity:0;pointer-events:none}
+h2{font-size:30px;color:var(--gold);letter-spacing:.26em;padding-left:.26em;margin:12px 0 24px}
+#loader div{height:1px;width:185px;background:#d8d9df36}
+#loader i{height:100%;background:var(--gold);display:block;transition:width .4s;width:4%}
+#message,dialog p{font-size:14px;letter-spacing:.1em;opacity:.78;margin-top:18px}
+dialog{position:fixed;width:min(90vw,386px);max-height:95dvh;background:linear-gradient(160deg,#142e40f7,#071526fb);border:1px solid #ccb08588;outline:1px solid #ccb08544;outline-offset:-7px;box-shadow:0 18px 100px #0008;border-radius:6px;padding:30px 36px;color:var(--mist);overflow:auto;justify-content:flex-start}
+dialog:not([open]){display:none}
+dialog::backdrop{background:#01081896;backdrop-filter:blur(6px)}
+dialog label{display:flex;align-items:center;justify-content:space-between;width:100%;padding:13px 0;border-bottom:1px solid #cad9d424}
+select{border:0;outline-offset:2px;text-align:right;background:#0d202e;color:var(--gold)}
+input{width:18px;height:18px;accent-color:var(--gold)}
+#close,.exit{position:absolute;top:12px;right:12px;font-size:25px;line-height:30px}
+.actions{margin:23px 0 14px;gap:12px;width:100%}
+.actions button,#resume{height:42px;justify-content:center;border:1px solid #dfc79b66;width:100%;border-radius:4px}
+#resume{background:var(--gold);color:#132330;letter-spacing:.15em}
+#pad,#touchV{display:none}
+@media(pointer:coarse),(max-width:720px){
+  #keys{display:none}
+  nav{gap:5px}
+  nav button{height:31px}
+  nav svg{width:17px}
+  .place{gap:7px}
+  .place img{width:41px}
+  h1{font-size:21px}
+  #quest{font-size:12px;max-width:42vw;line-height:1.4}
+  #pad,#touchV{display:grid;place-items:center;position:absolute;bottom:6vh;border-radius:50%;border:1px solid #e3dbb688;background:#0c172766;pointer-events:auto;touch-action:none}
+  #pad{left:7vw;width:92px;height:92px}
+  #pad i{width:37px;height:37px;border:1px solid #e9d4ae88;border-radius:50%;background:#e4e0cb44}
+  #touchV{right:7vw;width:60px;height:60px}
+  #interact,#hint{bottom:26vh;font-size:16px}
+  #back{opacity:.76}
+}
+@media(max-height:570px){dialog img,dialog p{display:none}dialog{padding:14px 28px}dialog h2{font-size:22px;margin:3px 0}dialog label{padding:7px 0}.actions{margin:12px 0}dialog button{flex-shrink:0}}
+
+/* 音量调节沿用原生滑杆，保留键盘、触控与高对比度模式。 */
+#panel{width:min(94vw,400px);padding:24px clamp(19px,6vw,34px);overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ac9b7a #101f2c}
+#panel>*{flex-shrink:0}
+#panelTitle{margin:8px 0 12px}
+#panel :focus-visible{outline:2px solid #9de6d8;outline-offset:3px}
+#panel #close{top:8px;right:8px;width:40px;height:40px;border-radius:50%}
+.preferences{width:100%}
+.preferences label{padding:0;min-height:45px;cursor:pointer;letter-spacing:.06em}
+.preferences input[type=checkbox]{margin:0 2px}
+.soundMaster{color:var(--gold);border:0}
+.soundMaster kbd{font-size:11px;opacity:.8;padding:2px 5px;margin-left:3px}
+.level{display:grid;grid-template-columns:4.5em minmax(0,1fr) 3em;gap:clamp(6px,2vw,13px);align-items:center}
+.level label{min-height:38px;border:0;font-size:15px;white-space:nowrap;color:#d3e8e6}
+.level input{margin:0;width:100%;min-width:0;height:38px;accent-color:#9fd9cd;touch-action:pan-y}
+.level output{text-align:right;color:var(--gold);font:15px Georgia,serif;font-variant-numeric:tabular-nums}
+.soundMix:has(#ambient:not(:checked)) input[type=range]{accent-color:#89a5af}
+#panel .actions{margin:16px 0 12px}
+#panel .actions button{flex:1 1 0}
+#panel p{margin-top:14px;text-align:center;letter-spacing:.04em}
+@media(pointer:coarse){
+  .level input,.level label{min-height:44px}
+  .soundMaster kbd{display:none}
+}
+@media(max-height:660px){
+  #panel{padding-block:15px}
+  #panel>img,#panel>p{display:none}
+  #panelTitle{font-size:24px;margin:5px 0 8px}
+}
+/* 横屏手机将常规设置与声音设置并排，避免拖动滑杆时需要频繁滚动。 */
+@media(min-width:560px) and (max-height:520px){
+  #panel[open]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px;justify-items:center;width:min(95vw,720px);padding:13px 24px}
+  #panelTitle,.preferences{grid-column:1/-1}
+  .preferences{display:grid;grid-template-columns:2fr 3fr;gap:22px}
+  .soundMix{border-left:1px solid #ccb08544;padding-left:22px}
+  .displayOptions label{min-height:54px}
+  #panel .actions{display:contents}
+  #panel .actions button,#resume{height:40px;margin-top:9px}
+}

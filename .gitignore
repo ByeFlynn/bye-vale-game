@@ -1,0 +1,65 @@
+# 依赖、编译缓存和发布产物
+node_modules/
+.vite/
+.vite-temp/
+*.tsbuildinfo
+/dist/
+/release/
+
+# 本地测试、录制与性能报告
+.qa/
+/coverage/
+/test-results/
+/playwright-report/
+/proof/*
+
+# 角色图册和御剑测试直接读取这两张实机图
+!/proof/照溪/
+/proof/照溪/*
+!/proof/照溪/正面.jpg
+!/proof/照溪/背影.jpg
+
+# 场景参考图、设计草稿和试衣工具的输出
+/img/
+/开发方案.md
+/角色设计/照溪/生成提示词.md
+/角色设计/照溪/流姿研究/概念图提示词.md
+/角色设计/照溪/流姿研究/*对照.jpg
+/角色设计/照溪/流姿研究/照溪·衣装与身法.html
+/角色设计/照溪/流姿研究/照溪·试衣样.blend
+/角色设计/照溪/流姿研究/studio/sample.glb
+
+# 建模脚本生成的工程文件与已停用的旧角色，保留脚本、动作数据和正式游戏资源
+/blender/渡口.blend
+/blender/桃林与湖石.blend
+/blender/桃溪村.blend
+/blender/云海仙门.blend
+/blender/丹顶鹤.blend
+/blender/照溪.blend
+/blender/游侠.blend
+/public/models/wanderer.glb
+
+# Blender 自动备份和 Python 缓存
+*.blend[0-9]*
+*.blend@
+blendcache_*/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# 本机配置、日志与系统临时文件
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.log
+*.tmp
+*.swp
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/tasks.json
+.DS_Store
+Thumbs.db
+Desktop.ini

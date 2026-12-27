@@ -1,0 +1,25 @@
+{
+  "name": "taoyuan-moonpass",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5192 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "offline": "npm run build && node tools/offline.mjs",
+    "test": "node tools/check-gait.mjs && node tools/check.mjs && node tools/adventure.mjs && node tools/check-flight.mjs",
+    "test:sound": "node tools/check-sound.mjs",
+    "proof": "node tools/adventure.mjs --proof",
+    "film": "node tools/journey-film.mjs",
+    "check:scene": "node tools/inspect.mjs",
+    "bench": "node tools/bench.mjs",
+    "capture": "node tools/capture.mjs"
+  },
+  "dependencies": { "three": "0.180.0" },
+  "devDependencies": {
+    "@types/three": "0.180.0",
+    "playwright-core": "^1.56.1",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.2"
+  }
+}
